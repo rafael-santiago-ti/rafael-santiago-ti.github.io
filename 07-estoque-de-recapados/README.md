@@ -1,7 +1,7 @@
 # Estoque de recapados: do caderno de papel para um mapa de blocos e vagas
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa. **Situação: em implantação quando saí da empresa.**
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original. **Situação: em implantação quando saí da empresa.**
 
 ## A dor
 
@@ -28,6 +28,12 @@ Um sistema de **custódia** dos pneus:
 O termo em papel continua valendo e guarda os detalhes técnicos do pneu. O
 sistema guarda onde o pneu está, desde quando e o histórico dele, e o número do
 termo liga os dois.
+
+## Como é a tela
+
+![Estoque de recapados: mapa de 17 blocos de 10 vagas e detalhe da vaga com a foto do termo](telas/mapa-do-estoque.png)
+
+*Tela recriada com dados fictícios: o mapa de blocos e vagas e o detalhe de uma vaga, com a foto do termo assinado.*
 
 ## Resultado
 

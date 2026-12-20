@@ -1,7 +1,7 @@
 # Monitor da infraestrutura: servidores, banco do ERP, rede e alertas
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -31,6 +31,12 @@ Um monitor central com painel web e **alertas por e-mail quando o estado muda**:
 - **Regras sem falso alívio:** quando a medição falha, o monitor mostra "sem
   medição", nunca zero. Um zero inventado pareceria saudável justo quando a coleta
   quebrou.
+
+## Como é a tela
+
+![Monitor da infraestrutura: servidores e discos, saúde das transações do banco do ERP, rede e alertas](telas/painel.png)
+
+*Tela recriada com dados fictícios: servidores e discos, saúde das transações do banco, rede e alertas recentes.*
 
 ## Resultado
 

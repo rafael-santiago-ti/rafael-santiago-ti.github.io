@@ -1,7 +1,7 @@
 # Carteira de clientes: o vendedor assume o cliente pelo celular
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -30,6 +30,12 @@ Um app de celular **propositalmente mínimo**, com **6 rotas** no total:
 As telas de cadastro, preço e cópia de carteira **simplesmente não existem** neste
 app. Assim, nenhum erro de configuração consegue expô-las. Qualquer rota nova
 exige justificativa escrita.
+
+## Como é a tela
+
+![App do vendedor: busca do cliente com o botão Atender e canhotos pendentes dos próprios clientes](telas/app-do-vendedor.png)
+
+*Telas recriadas com dados fictícios: a busca com o botão "Atender" e a carona de canhotos pendentes.*
 
 ## Resultado
 

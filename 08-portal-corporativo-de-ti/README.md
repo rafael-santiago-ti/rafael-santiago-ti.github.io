@@ -1,7 +1,7 @@
 # Portal corporativo de TI: sistemas, contratos e documentos num só lugar
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -28,6 +28,12 @@ Um portal único de **governança de TI**:
 - **Auditoria:** cada login, criação, edição, exclusão e download fica registrado.
 - **Busca global** em sistemas e documentos.
 - **Painel executivo** com sistemas ativos, contratos vencendo e documentos.
+
+## Como é a tela
+
+![Portal de TI: painel executivo com contratos por faixa de vencimento e catálogo de sistemas](telas/painel-executivo.png)
+
+*Tela recriada com dados fictícios: contratos com alerta de vencimento e o catálogo de sistemas.*
 
 ## Resultado
 

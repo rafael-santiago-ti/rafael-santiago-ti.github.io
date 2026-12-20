@@ -1,7 +1,7 @@
 # Propostas comerciais com aprovação do setor de preços
 
-> Sistema interno de uma empresa de renovação de pneus. A proposta abaixo foi
-> recriada para o portfólio, com dados fictícios: não é um documento do sistema original.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -36,6 +36,12 @@ São dois sistemas que trabalham juntos.
   ativa.
 - **Aprovação numa transação única no ERP:** grava as cinco tabelas envolvidas ou,
   se algo falhar, não grava nada (sem gravação pela metade).
+
+## Como é a tela
+
+![Montagem da proposta: clientes, região, desconto em massa com arredondamento, itens e texto do PDF](telas/montagem-da-proposta.png)
+
+*Tela recriada com dados fictícios: o gerente monta a proposta e envia para o setor de preços.*
 
 ## Como é a proposta em PDF
 

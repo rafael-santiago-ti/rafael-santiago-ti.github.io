@@ -9,9 +9,8 @@ e o meu papel.**
 
 > **Sobre os dados.** Os sistemas abaixo pertencem à empresa. Por isso as páginas
 > não têm prints do sistema original, nome da empresa ou de clientes, endereços de
-> servidores, senhas ou valores financeiros da empresa. As telas da Central do
-> Cliente, da liberação de preços e do BI, e a proposta em PDF, foram recriadas com
-> dados fictícios. Os resultados aparecem em percentuais, sem
+> servidores, senhas ou valores financeiros da empresa. As telas mostradas em
+> cada página, e a proposta em PDF, foram recriadas com dados fictícios. Os resultados aparecem em percentuais, sem
 > valores da empresa. O projeto de canhotos foi refeito do zero, com dados
 > fictícios, justamente para poder mostrar o código e as telas.
 
