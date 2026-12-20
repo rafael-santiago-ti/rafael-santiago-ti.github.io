@@ -1,7 +1,7 @@
 # Liberação de preços e laudos de campanha
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -48,6 +48,12 @@ melhorias, gravando direto no banco do ERP.
 - **Régua de desconto como configuração, não como código:** campanha nova não
   exige programar.
 - **Acompanhamento** de laudos usados em nota, ainda sem nota e cancelados.
+
+## Como é a tela
+
+![Liberação de preços: fila por cliente, motivo do bloqueio, alçadas, margem e justificativa](telas/liberacao-de-precos.png)
+
+*Tela recriada com dados fictícios: fila por cliente, motivo do bloqueio, desconto contra a alçada, margem e justificativa obrigatória.*
 
 ## Resultado
 

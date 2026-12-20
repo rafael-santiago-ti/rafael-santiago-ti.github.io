@@ -1,7 +1,7 @@
 # Propostas comerciais com aprovação do setor de preços
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. A proposta abaixo foi
+> recriada para o portfólio, com dados fictícios: não é um documento do sistema original.
 
 ## A dor
 
@@ -36,6 +36,12 @@ São dois sistemas que trabalham juntos.
   ativa.
 - **Aprovação numa transação única no ERP:** grava as cinco tabelas envolvidas ou,
   se algo falhar, não grava nada (sem gravação pela metade).
+
+## Como é a proposta em PDF
+
+[![Proposta comercial de exemplo em PDF](exemplo/proposta-exemplo.png)](exemplo/proposta-exemplo.pdf)
+
+*Proposta recriada com dados fictícios. [Abrir o PDF de exemplo](exemplo/proposta-exemplo.pdf).*
 
 ## Resultado
 

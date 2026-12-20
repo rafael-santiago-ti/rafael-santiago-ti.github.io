@@ -1,7 +1,7 @@
 # Portais de BI: Power BI migrado para Metabase e data warehouse próprio
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -31,6 +31,12 @@ Uma plataforma de BI própria, migrada **com ajuda de IA**:
   dados pessoais de clientes ficam fora da camada de consumo.
 - **Atualização automática:** vendas com no máximo 20 minutos de atraso e uma foto
   diária das contas a receber, para ver a evolução da carteira.
+
+## Como é a tela
+
+![Portal comercial: indicadores do mês, ranking por vendedor, faturamento contra a meta e clientes por RFM](telas/portal-comercial.png)
+
+*Tela recriada com dados fictícios: o portal comercial de um gerente, com ranking, previsão de fechamento e oportunidades por RFM.*
 
 ## Resultado
 

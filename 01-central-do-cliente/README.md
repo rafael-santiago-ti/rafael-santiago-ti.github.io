@@ -1,7 +1,7 @@
 # Central do Cliente: autoatendimento de boletos e notas fiscais
 
-> Sistema interno de uma empresa de renovação de pneus. Sem prints e sem dados
-> reais, por ser um sistema da empresa.
+> Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+> recriadas para o portfólio, com dados fictícios: não são prints do sistema original.
 
 ## A dor
 
@@ -29,6 +29,12 @@ precisa**, a qualquer hora:
 - **Escopo decidido com o negócio:** situação de coletas e de pedidos ficou fora
   do portal de propósito. Não aparece como "em breve" para não criar uma promessa
   que não seria cumprida.
+
+## Como é a tela
+
+![Central do Cliente: notas fiscais em PDF e XML e títulos em aberto com segunda via do boleto](telas/central-do-cliente.png)
+
+*Tela recriada com dados fictícios: o cliente vê as notas, baixa PDF e XML e tira a segunda via do boleto.*
 
 ## Resultado
 
