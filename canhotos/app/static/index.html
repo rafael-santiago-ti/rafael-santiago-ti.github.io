@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conferência de canhotos</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Conferência de canhotos</h1>
+      <p id="empresa" class="sub"></p>
+    </div>
+    <span id="ocr-status" class="selo">verificando OCR…</span>
+  </header>
+
+  <main class="grade">
+    <section class="coluna-lista">
+      <div class="cartao">
+        <label for="arquivo" class="soltar" id="soltar">
+          <strong>Enviar foto do canhoto</strong>
+          <span>Arraste a imagem para cá ou clique para escolher. JPG, PNG ou WEBP, até 10 MB.</span>
+          <input type="file" id="arquivo" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </label>
+        <p id="envio-msg" class="msg" role="status"></p>
+      </div>
+
+      <nav class="filtros" id="filtros" aria-label="Filtrar por situação">
+        <button type="button" data-status="" class="ativo">Todos <span class="contagem"></span></button>
+        <button type="button" data-status="pendente">Pendentes <span class="contagem"></span></button>
+        <button type="button" data-status="conferido">Conferidos <span class="contagem"></span></button>
+        <button type="button" data-status="divergente">Divergentes <span class="contagem"></span></button>
+      </nav>
+
+      <div class="cartao tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Nota</th><th>Cliente</th><th>Recebido em</th><th>Recebedor</th><th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+        <p id="lista-vazia" class="vazio" hidden>Nenhum canhoto nesta situação.</p>
+      </div>
+
+      <div class="cartao cobranca">
+        <div class="cobranca-topo">
+          <h2>Cobrança: notas sem canhoto</h2>
+          <span id="cobranca-resumo" class="sub"></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Nota</th><th>Cliente</th><th>Cidade</th><th>Emissão</th><th>Dias</th><th>Prazo</th></tr>
+          </thead>
+          <tbody id="cobranca-linhas"></tbody>
+        </table>
+        <p id="cobranca-vazia" class="vazio" hidden>Todos os canhotos voltaram.</p>
+      </div>
+    </section>
+
+    <aside class="cartao detalhe" aria-live="polite">
+      <p id="detalhe-vazio" class="vazio">Selecione um canhoto na lista para conferir.</p>
+
+      <div id="detalhe" hidden>
+        <h2 id="d-titulo"></h2>
+        <p id="d-origem" class="sub"></p>
+        <div id="d-imagem" class="imagem"></div>
+        <ul id="d-alertas" class="alertas"></ul>
+        <p id="d-nota" class="nota-info"></p>
+
+        <form id="d-form">
+          <label>Número da nota
+            <input type="number" name="nota_numero" min="1" max="999999999">
+          </label>
+          <label>Data de recebimento
+            <input type="date" name="data_recebimento">
+          </label>
+          <label class="largo">Recebedor
+            <input type="text" name="recebedor" maxlength="80">
+          </label>
+          <label class="largo">Observação
+            <textarea name="observacao" maxlength="500" rows="2"></textarea>
+          </label>
+          <div class="acoes largo">
+            <button type="submit">Salvar correções</button>
+            <button type="button" data-situacao="conferido" class="ok">Marcar conferido</button>
+            <button type="button" data-situacao="divergente" class="ruim">Marcar divergente</button>
+          </div>
+          <div class="acoes secundarias largo">
+            <button type="button" id="d-reprocessar">Ler de novo (OCR)</button>
+            <button type="button" id="d-excluir" class="perigo">Excluir</button>
+          </div>
+        </form>
+        <p id="d-msg" class="msg" role="status"></p>
+
+        <details>
+          <summary>Texto lido pelo OCR</summary>
+          <pre id="d-texto"></pre>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Projeto de demonstração. Empresa, clientes e notas são fictícios.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pillow>=10.3
+pytesseract>=0.3.10
