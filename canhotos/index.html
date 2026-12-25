@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência de canhotos de entrega com OCR | Rafael Santiago</title>
+<meta name="description" content="Toda entrega com nota fiscal volta com um canhoto assinado à mão pelo cliente. É ele que prova que a mercadoria chegou: sem o canhoto, a empresa fica sem defesa quando o cliente diz que não recebeu, ou quando a cobrança é contestada.">
+<meta name="theme-color" content="#0b3531">
+<link rel="canonical" href="https://rafael-santiago-ti.github.io/canhotos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Conferência de canhotos de entrega com OCR">
+<meta property="og:description" content="Toda entrega com nota fiscal volta com um canhoto assinado à mão pelo cliente. É ele que prova que a mercadoria chegou: sem o canhoto, a empresa fica sem defesa quando o cliente diz que não recebeu, ou quando a cobrança é contestada.">
+<meta property="og:url" content="https://rafael-santiago-ti.github.io/canhotos/">
+<meta property="og:image" content="https://rafael-santiago-ti.github.io/canhotos/docs/prints/01-lista-pendentes.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="projeto">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="faixa topo-linha">
+<a class="marca" href="../">Rafael Santiago</a>
+<nav aria-label="Principal">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<a class="botao botao-contorno" href="https://github.com/rafael-santiago-ti">GitHub</a>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero hero-projeto">
+<div class="faixa hero-projeto-grade">
+<div>
+<a class="voltar" href="../#sistemas"><svg class="seta" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg> Todos os sistemas</a>
+<h1>Conferência de canhotos de entrega com OCR</h1>
+<blockquote><p>Projeto de portfólio. Esta demo <strong>recria do zero</strong> um sistema de controle de
+canhotos que <strong>fiz sozinho</strong> na empresa em que trabalhava. O original
+<strong>acabou com a mensalidade de uma plataforma paga</strong>.
+Nenhum código ou dado de lá foi copiado. A empresa (Rota Exemplo Distribuidora), os clientes, as notas
+e os canhotos são <strong>fictícios</strong>.</p></blockquote>
+</div>
+<div class="capa" aria-hidden="true"><img src="docs/prints/01-lista-pendentes.png" alt="" width="1440" height="1250" decoding="sync"></div>
+</div>
+</section>
+<div class="faixa projeto-grade">
+<nav class="indice" aria-label="Nesta página">
+<ul>
+<li><a href="#o-problema">O problema</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#os-alertas">Os alertas</a></li>
+<li><a href="#prints">Prints</a></li>
+<li><a href="#tecnologias">Tecnologias</a></li>
+<li><a href="#como-rodar-windows">Como rodar (Windows)</a></li>
+<li><a href="#api">API</a></li>
+<li><a href="#estrutura">Estrutura</a></li>
+<li><a href="#meu-papel">Meu papel</a></li>
+<li><a href="#limitacoes-e-uma-demonstracao">Limitações (é uma demonstração)</a></li>
+</ul>
+</nav>
+<article>
+<section class="bloco" id="o-problema" data-secao>
+<h2>O problema</h2>
+<p>Toda entrega com nota fiscal volta com um <strong>canhoto assinado à mão</strong> pelo cliente.
+É ele que prova que a mercadoria chegou: sem o canhoto, a empresa fica sem defesa
+quando o cliente diz que não recebeu, ou quando a cobrança é contestada.</p>
+<p>Numa empresa pequena, esse controle costuma ficar num maço de papel e numa
+planilha, e dá trabalho em duas pontas:</p>
+<ul>
+<li><strong>Conferir</strong> cada canhoto que chega: achar a nota, ver se a data faz sentido,
+ver se alguém de fato assinou.</li>
+<li><strong>Cobrar os que não voltaram</strong>: saber quais notas estão sem canhoto e há quantos
+dias, para cobrar o motorista ou a transportadora antes que o comprovante se perca.</li>
+</ul>
+</section>
+<section class="bloco" id="a-solucao" data-secao>
+<h2>A solução</h2>
+<p>Um sistema web simples em que alguém <strong>tira uma foto do canhoto e envia</strong>:</p>
+<ol>
+<li>O <strong>OCR</strong> (Tesseract) lê a imagem e o sistema extrai o <strong>número da nota</strong>, a
+<strong>data de recebimento</strong> e <strong>quem recebeu</strong>.</li>
+<li>O canhoto é <strong>cruzado com o cadastro de notas</strong> e entra na lista como
+<em>pendente</em>, com os alertas do que não bate.</li>
+<li>Quem confere vê <strong>a foto ao lado dos campos lidos</strong>, corrige o que o OCR errou
+e marca como <strong>conferido</strong> ou <strong>divergente</strong>.</li>
+<li>Uma lista de <strong>cobrança</strong> mostra as notas que ainda <strong>não têm canhoto</strong>, há
+quantos dias foram emitidas e quais já passaram do prazo de devolução.</li>
+</ol>
+<p>O OCR ajuda, mas não decide sozinho: todo campo é editável, e o sistema funciona
+mesmo sem o Tesseract instalado (os campos são digitados).</p>
+</section>
+<section class="bloco" id="os-alertas" data-secao>
+<h2>Os alertas</h2>
+<table>
+<thead><tr><th scope="col">Alerta</th><th scope="col">Quando aparece</th></tr></thead>
+<tbody>
+<tr><td data-rotulo="Alerta">Nota não encontrada no cadastro</td><td data-rotulo="Quando aparece">o número lido não corresponde a nenhuma nota emitida</td></tr>
+<tr><td data-rotulo="Alerta">Recebimento anterior à emissão da nota</td><td data-rotulo="Quando aparece">a data do canhoto é anterior à emissão (erro de leitura ou fraude)</td></tr>
+<tr><td data-rotulo="Alerta">Data de recebimento no futuro</td><td data-rotulo="Quando aparece">data impossível</td></tr>
+<tr><td data-rotulo="Alerta">Número da nota / data / recebedor não identificado</td><td data-rotulo="Quando aparece">o OCR não conseguiu ler o campo</td></tr>
+<tr><td data-rotulo="Alerta">Nota <strong>atrasada</strong> na cobrança</td><td data-rotulo="Quando aparece">passaram mais de 7 dias da emissão e o canhoto não voltou</td></tr>
+</tbody>
+</table>
+<p>Um canhoto marcado como <strong>divergente</strong> não conta como devolvido: a nota continua
+na cobrança até chegar um canhoto válido.</p>
+</section>
+<section class="bloco bloco-tela" id="prints" data-secao>
+<h2>Prints</h2>
+<p><strong>Lista de canhotos pendentes e cobrança das notas sem canhoto</strong></p>
+<a class="ampliar" href="docs/prints/01-lista-pendentes.png"><img src="docs/prints/01-lista-pendentes.png" alt="Lista de canhotos pendentes e cobrança" width="1440" height="1250" loading="lazy" decoding="async"></a>
+<p><strong>Canhoto aberto, com os campos lidos pelo OCR e sem alertas</strong></p>
+<a class="ampliar" href="docs/prints/02-canhoto-lido-pelo-ocr.png"><img src="docs/prints/02-canhoto-lido-pelo-ocr.png" alt="Canhoto lido pelo OCR" width="1440" height="1250" loading="lazy" decoding="async"></a>
+<p><strong>Canhoto com alerta: recebimento anterior à emissão da nota</strong></p>
+<a class="ampliar" href="docs/prints/03-canhoto-com-alerta.png"><img src="docs/prints/03-canhoto-com-alerta.png" alt="Canhoto com alerta" width="1440" height="1250" loading="lazy" decoding="async"></a>
+</section>
+<section class="bloco" id="tecnologias" data-secao>
+<h2>Tecnologias</h2>
+<ul>
+<li><strong>Python + FastAPI</strong>: API e entrega da tela.</li>
+<li><strong>SQLite</strong>: notas, canhotos e situação da conferência.</li>
+<li><strong>Tesseract OCR + pytesseract</strong>, com pré-processamento no <strong>Pillow</strong>: rotação
+da foto do celular, tons de cinza, ampliação e contraste.</li>
+<li><strong>Extração por regras</strong> (<code>app/extract.py</code>), separada do OCR e testada sozinha.
+Tolera erros comuns de OCR: "Nº" lido como "N2", acentos perdidos, ponto
+separado por espaço, ano com dois dígitos e linhas em branco entre os campos.</li>
+<li><strong>HTML, CSS e JavaScript puros</strong>: sem framework e sem etapa de build. Todo
+texto vindo da API entra na página por <code>textContent</code>.</li>
+<li><strong>pytest</strong>: 26 testes, incluindo um com a saída real do Tesseract sobre um
+canhoto de exemplo.</li>
+</ul>
+</section>
+<section class="bloco" id="como-rodar-windows" data-secao>
+<h2>Como rodar (Windows)</h2>
+<ol>
+<li><strong>Python 3.12 ou mais novo.</strong> <code>winget install Python.Python.3.12</code></li>
+<li><strong>Ambiente virtual e dependências</strong>, na pasta do projeto:
+<pre tabindex="0"><code>python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt</code></pre></li>
+<li><strong>Tesseract</strong> (opcional, liga o OCR): <code>winget install UB-Mannheim.TesseractOCR</code>.
+O sistema procura o Tesseract no <code>PATH</code> e em <code>C:\Program Files\Tesseract-OCR\</code>.
+Se estiver em outro lugar, defina a variável <code>TESSERACT_CMD</code>. Usa o idioma
+português se estiver instalado e o inglês se não estiver; os dois leem bem os
+campos do canhoto.</li>
+<li><strong>Iniciar.</strong> Rode <code>run.bat</code> e abra <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>.</li>
+<li><strong>Canhotos de exemplo para enviar.</strong> Rode
+<code>.venv\Scripts\python.exe scripts\gerar_exemplos.py</code>. Ele cria 5 imagens em
+<code>exemplos/</code>: 3 corretas, 1 com nota inexistente e 1 com recebimento antes da
+emissão.</li>
+</ol>
+<p>Para abrir a tela já filtrada e com um canhoto aberto, use o endereço, por
+exemplo <code>/?filtro=pendente&amp;canhoto=4</code>.</p>
+<p>Para rodar os testes: <code>.venv\Scripts\python.exe -m pytest</code>. Os testes da API
+trocam o OCR por um texto fixo, então rodam sem o Tesseract.</p>
+<p>Na primeira execução o banco <code>data/canhotos.db</code> é criado com 14 notas e 3
+canhotos de exemplo. Para recomeçar do zero, pare o servidor e apague a pasta
+<code>data/</code>.</p>
+</section>
+<section class="bloco" id="api" data-secao>
+<h2>API</h2>
+<table>
+<thead><tr><th scope="col">Método</th><th scope="col">Rota</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/status</code></td><td data-rotulo="O que faz">empresa e situação do OCR</td></tr>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/notas</code></td><td data-rotulo="O que faz">cadastro de notas fiscais</td></tr>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/cobranca</code></td><td data-rotulo="O que faz">notas sem canhoto, dias desde a emissão e atraso</td></tr>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/canhotos?status=</code></td><td data-rotulo="O que faz">lista (<code>pendente</code>, <code>conferido</code>, <code>divergente</code>)</td></tr>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/canhotos/{id}</code></td><td data-rotulo="O que faz">um canhoto, com a nota e os alertas</td></tr>
+<tr><td data-rotulo="Método">POST</td><td data-rotulo="Rota"><code>/api/canhotos</code></td><td data-rotulo="O que faz">envia uma imagem (campo <code>arquivo</code>, multipart)</td></tr>
+<tr><td data-rotulo="Método">PATCH</td><td data-rotulo="Rota"><code>/api/canhotos/{id}</code></td><td data-rotulo="O que faz">corrige campos ou muda a situação</td></tr>
+<tr><td data-rotulo="Método">POST</td><td data-rotulo="Rota"><code>/api/canhotos/{id}/reprocessar</code></td><td data-rotulo="O que faz">roda o OCR de novo</td></tr>
+<tr><td data-rotulo="Método">GET</td><td data-rotulo="Rota"><code>/api/canhotos/{id}/imagem</code></td><td data-rotulo="O que faz">a imagem enviada</td></tr>
+<tr><td data-rotulo="Método">DELETE</td><td data-rotulo="Rota"><code>/api/canhotos/{id}</code></td><td data-rotulo="O que faz">exclui o canhoto e a imagem</td></tr>
+</tbody>
+</table>
+<p>Documentação interativa: <a href="http://127.0.0.1:8000/docs">http://127.0.0.1:8000/docs</a>.</p>
+</section>
+<section class="bloco" id="estrutura" data-secao>
+<h2>Estrutura</h2>
+<pre tabindex="0"><code>app/
+  main.py          rotas da API e entrega da tela
+  extract.py       texto do OCR -&gt; nota, data, recebedor
+  ocr.py           localização do Tesseract e pré-processamento
+  conferencia.py   alertas e situação de cobrança
+  db.py, seed.py   SQLite e dados fictícios
+  static/          index.html, app.js, style.css
+scripts/gerar_exemplos.py
+tests/
+docs/prints/</code></pre>
+</section>
+<section class="bloco" id="meu-papel" data-secao>
+<h2>Meu papel</h2>
+<ul>
+<li><strong>No sistema original, na empresa:</strong> fiz sozinho. Ele <strong>acabou com a
+mensalidade de uma plataforma paga</strong>.</li>
+<li><strong>Nesta demo:</strong> recriei a ideia do zero, com código novo e dados fictícios,
+para poder mostrar o código e as telas sem expor nada da empresa.</li>
+</ul>
+</section>
+<section class="bloco" id="limitacoes-e-uma-demonstracao" data-secao>
+<h2>Limitações (é uma demonstração)</h2>
+<ul>
+<li><strong>Sem login.</strong> É para rodar localmente, não para ficar exposto na internet.</li>
+<li><strong>Letra cursiva.</strong> O OCR lê bem texto impresso e letra de forma; assinatura e
+letra cursiva costumam falhar. Por isso a conferência humana continua no fluxo.</li>
+<li><strong>Exemplos limpos.</strong> As imagens de exemplo são geradas pelo próprio projeto.
+Fotos reais, com luz ruim ou papel amassado, leem pior.</li>
+<li><strong>Layout do canhoto.</strong> As regras foram pensadas no canhoto do DANFE. Um layout
+muito diferente pode precisar de regras novas em <code>app/extract.py</code>.</li>
+<li><strong>OCR no envio.</strong> O OCR roda durante o envio, o que serve para poucas imagens
+por vez. Para volume maior, o caminho seria uma fila de processamento.</li>
+</ul>
+</section>
+</article>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+<a class="ant" href="../10-economias-em-ti/"><span>Anterior</span><strong>Economias em TI</strong></a>
+<a class="prox" href="../01-central-do-cliente/"><span>Próximo</span><strong>Central do Cliente</strong></a>
+</nav>
+</main>
+<footer class="rodape">
+<div class="faixa rodape-linha">
+<p class="rodape-nome">Rafael Santiago</p>
+<nav aria-label="Rodapé">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<p><a href="https://github.com/rafael-santiago-ti">github.com/rafael-santiago-ti</a></p>
+<p><a href="#conteudo">Voltar ao topo</a></p>
+</div>
+</footer>
+</body>
+</html>

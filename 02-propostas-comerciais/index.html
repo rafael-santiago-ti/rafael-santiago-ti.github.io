@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas comerciais com aprovação do setor de preços | Rafael Santiago</title>
+<meta name="description" content="A tabela de preço de cada cliente era montada à mão. Não havia um passo formal de revisão: um preço digitado errado podia ir direto para o ERP e para o faturamento. A proposta enviada ao cliente também não tinha um padrão de apresentação.">
+<meta name="theme-color" content="#0b3531">
+<link rel="canonical" href="https://rafael-santiago-ti.github.io/02-propostas-comerciais/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Propostas comerciais com aprovação do setor de preços">
+<meta property="og:description" content="A tabela de preço de cada cliente era montada à mão. Não havia um passo formal de revisão: um preço digitado errado podia ir direto para o ERP e para o faturamento. A proposta enviada ao cliente também não tinha um padrão de apresentação.">
+<meta property="og:url" content="https://rafael-santiago-ti.github.io/02-propostas-comerciais/">
+<meta property="og:image" content="https://rafael-santiago-ti.github.io/02-propostas-comerciais/telas/montagem-da-proposta.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="projeto">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="faixa topo-linha">
+<a class="marca" href="../">Rafael Santiago</a>
+<nav aria-label="Principal">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<a class="botao botao-contorno" href="https://github.com/rafael-santiago-ti">GitHub</a>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero hero-projeto">
+<div class="faixa hero-projeto-grade">
+<div>
+<a class="voltar" href="../#sistemas"><svg class="seta" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg> Todos os sistemas</a>
+<h1>Propostas comerciais com aprovação do setor de preços</h1>
+<blockquote><p>Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+recriadas para o portfólio, com dados fictícios: não são prints do sistema original.</p></blockquote>
+</div>
+<div class="capa" aria-hidden="true"><img src="telas/montagem-da-proposta.png" alt="" width="1440" height="930" decoding="sync"></div>
+</div>
+</section>
+<div class="faixa projeto-grade">
+<nav class="indice" aria-label="Nesta página">
+<ul>
+<li><a href="#a-dor">A dor</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#como-e-a-tela">Como é a tela</a></li>
+<li><a href="#como-e-a-proposta-em-pdf">Como é a proposta em PDF</a></li>
+<li><a href="#resultado">Resultado</a></li>
+<li><a href="#tecnologias">Tecnologias</a></li>
+<li><a href="#meu-papel">Meu papel</a></li>
+</ul>
+</nav>
+<article>
+<section class="bloco" id="a-dor" data-secao>
+<h2>A dor</h2>
+<p>A tabela de preço de cada cliente era montada à mão. Não havia um passo formal de
+revisão: um preço digitado errado podia ir direto para o ERP e para o faturamento.
+A proposta enviada ao cliente também não tinha um padrão de apresentação.</p>
+</section>
+<section class="bloco" id="a-solucao" data-secao>
+<h2>A solução</h2>
+<p>São dois sistemas que trabalham juntos.</p>
+<p><strong>Propostas</strong> (para vendedores, supervisores e gerentes):</p>
+<ul>
+<li><strong>Montagem da proposta:</strong> clientes (um ou vários de uma vez), itens, preços,
+condições de pagamento e região comercial.</li>
+<li><strong>Descontos:</strong> em massa ou por item, em <strong>valor redondo</strong>, com <strong>regra de
+arredondamento</strong>.</li>
+<li><strong>Busca de itens tolerante a grafias diferentes:</strong> o mesmo produto é encontrado
+como "BTLA", "BTL-A" ou "BTL/A".</li>
+<li><strong>Imagem do produto</strong> e dados técnicos do pneu em cada item.</li>
+<li><strong>PDF da proposta</strong> com vendedor, gerente, texto de introdução e de conclusão,
+pronto para enviar ao cliente.</li>
+<li><strong>Reajuste em massa por região</strong> (gerentes) e exportação para Excel.</li>
+<li><strong>Acesso em quatro níveis</strong> (admin, gerente, supervisor e vendedor), tirado da
+hierarquia de grupos do próprio ERP. Cada um vê só a sua carteira.</li>
+</ul>
+<p><strong>Controle do setor de preços</strong> (o "price"):</p>
+<ul>
+<li>Toda proposta nasce <strong>"em análise"</strong>. Ela <strong>só entra no ERP depois de aprovada</strong>
+pelo setor de preços.</li>
+<li><strong>Revisão:</strong> preço item a item, região, condições de pagamento e itens da tabela
+ativa.</li>
+<li><strong>Aprovação numa transação única no ERP:</strong> grava as cinco tabelas envolvidas ou,
+se algo falhar, não grava nada (sem gravação pela metade).</li>
+</ul>
+</section>
+<section class="bloco bloco-tela" id="como-e-a-tela" data-secao>
+<h2>Como é a tela</h2>
+<a class="ampliar" href="telas/montagem-da-proposta.png"><img src="telas/montagem-da-proposta.png" alt="Montagem da proposta: clientes, região, desconto em massa com arredondamento, itens e texto do PDF" width="1440" height="930" loading="lazy" decoding="async"></a>
+<p><em>Tela recriada com dados fictícios: o gerente monta a proposta e envia para o setor de preços.</em></p>
+</section>
+<section class="bloco bloco-tela" id="como-e-a-proposta-em-pdf" data-secao>
+<h2>Como é a proposta em PDF</h2>
+<p><a href="exemplo/proposta-exemplo.pdf"><img src="exemplo/proposta-exemplo.png" alt="Proposta comercial de exemplo em PDF" width="910" height="1287" loading="lazy" decoding="async"></a></p>
+<p><em>Proposta recriada com dados fictícios. <a href="exemplo/proposta-exemplo.pdf">Abrir o PDF de exemplo</a>.</em></p>
+</section>
+<section class="bloco bloco-resultado" id="resultado" data-secao>
+<h2>Resultado</h2>
+<ul>
+<li><strong>Nenhum preço entra no ERP sem passar pelo setor de preços.</strong> Antes, um preço
+digitado errado podia ir direto para o faturamento.</li>
+<li><strong>O gerente monta a proposta a partir da tabela da região</strong>, em vez de montar a
+tabela de cada cliente à mão.</li>
+<li><strong>As propostas saem padronizadas, em PDF</strong>, prontas para enviar ao cliente.</li>
+</ul>
+</section>
+<section class="bloco" id="tecnologias" data-secao>
+<h2>Tecnologias</h2>
+<ul>
+<li><strong>Python + FastAPI + Uvicorn</strong></li>
+<li><strong>Firebird</strong> (banco do ERP), com leitura e escrita em transação. Os gatilhos de
+auditoria do ERP são tratados para não travar operações em massa.</li>
+<li><strong>ReportLab</strong> para o PDF e <strong>openpyxl</strong> para o Excel.</li>
+<li><strong>HTML e JavaScript puros</strong>, um arquivo por tela.</li>
+<li><strong>HTTPS</strong> e login pelo usuário do ERP, com limite de tentativas e sessão com
+expiração.</li>
+</ul>
+</section>
+<section class="bloco" id="meu-papel" data-secao>
+<h2>Meu papel</h2>
+<p>Desenvolvi os dois sistemas <strong>com o apoio dos gerentes comerciais</strong>, que ajudaram
+a definir as regras de desconto, arredondamento, alçada e apresentação da
+proposta. Ficaram comigo:</p>
+<ul>
+<li><strong>Desenho</strong> do fluxo de aprovação.</li>
+<li><strong>Desenvolvimento</strong> dos dois sistemas e da integração com o ERP.</li>
+<li><strong>Testes e implantação.</strong></li>
+</ul>
+</section>
+</article>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+<a class="ant" href="../01-central-do-cliente/"><span>Anterior</span><strong>Central do Cliente</strong></a>
+<a class="prox" href="../03-liberacao-de-precos/"><span>Próximo</span><strong>Liberação de preços e laudos de campanha</strong></a>
+</nav>
+</main>
+<footer class="rodape">
+<div class="faixa rodape-linha">
+<p class="rodape-nome">Rafael Santiago</p>
+<nav aria-label="Rodapé">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<p><a href="https://github.com/rafael-santiago-ti">github.com/rafael-santiago-ti</a></p>
+<p><a href="#conteudo">Voltar ao topo</a></p>
+</div>
+</footer>
+</body>
+</html>

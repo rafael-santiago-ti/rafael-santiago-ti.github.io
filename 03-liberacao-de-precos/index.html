@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberação de preços e laudos de campanha | Rafael Santiago</title>
+<meta name="description" content="O ERP bloqueia pedidos, coletas de recapagem e notas fiscais quando o desconto passa da alçada de quem vendeu ou quando o crédito do cliente estoura. O próprio ERP já tinha uma tela de liberação, mas ela não atendia ao que a operação precisava, e o fornecedor do ERP ia demorar para entregar as melhorias. O processo tinha três problemas:">
+<meta name="theme-color" content="#0b3531">
+<link rel="canonical" href="https://rafael-santiago-ti.github.io/03-liberacao-de-precos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Liberação de preços e laudos de campanha">
+<meta property="og:description" content="O ERP bloqueia pedidos, coletas de recapagem e notas fiscais quando o desconto passa da alçada de quem vendeu ou quando o crédito do cliente estoura. O próprio ERP já tinha uma tela de liberação, mas ela não atendia ao que a operação precisava, e o fornecedor do ERP ia demorar para entregar as melhorias. O processo tinha três problemas:">
+<meta property="og:url" content="https://rafael-santiago-ti.github.io/03-liberacao-de-precos/">
+<meta property="og:image" content="https://rafael-santiago-ti.github.io/03-liberacao-de-precos/telas/liberacao-de-precos.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="projeto">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="faixa topo-linha">
+<a class="marca" href="../">Rafael Santiago</a>
+<nav aria-label="Principal">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<a class="botao botao-contorno" href="https://github.com/rafael-santiago-ti">GitHub</a>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero hero-projeto">
+<div class="faixa hero-projeto-grade">
+<div>
+<a class="voltar" href="../#sistemas"><svg class="seta" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg> Todos os sistemas</a>
+<h1>Liberação de preços e laudos de campanha</h1>
+<blockquote><p>Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+recriadas para o portfólio, com dados fictícios: não são prints do sistema original.</p></blockquote>
+</div>
+<div class="capa" aria-hidden="true"><img src="telas/liberacao-de-precos.png" alt="" width="1440" height="930" decoding="sync"></div>
+</div>
+</section>
+<div class="faixa projeto-grade">
+<nav class="indice" aria-label="Nesta página">
+<ul>
+<li><a href="#a-dor">A dor</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#como-e-a-tela">Como é a tela</a></li>
+<li><a href="#resultado">Resultado</a></li>
+<li><a href="#tecnologias">Tecnologias</a></li>
+<li><a href="#meu-papel">Meu papel</a></li>
+</ul>
+</nav>
+<article>
+<section class="bloco" id="a-dor" data-secao>
+<h2>A dor</h2>
+<p>O ERP <strong>bloqueia</strong> pedidos, coletas de recapagem e notas fiscais quando o desconto
+passa da alçada de quem vendeu ou quando o crédito do cliente estoura. <strong>O próprio
+ERP já tinha uma tela de liberação</strong>, mas ela não atendia ao que a operação
+precisava, e <strong>o fornecedor do ERP ia demorar</strong> para entregar as melhorias. O
+processo tinha três problemas:</p>
+<ul>
+<li><strong>Decisão sem contexto:</strong> quem liberava não via, na mesma tela, o motivo do
+bloqueio, o desconto aplicado, a alçada e a comissão envolvida.</li>
+<li><strong>Lentidão:</strong> cada liberação levava cerca de <strong>30 segundos</strong>.</li>
+<li><strong>Robô frágil nos laudos:</strong> os laudos de desconto das campanhas de vendas eram
+gerados por um <strong>robô de RPA</strong> que automatizava uma tela do ERP. Ele <strong>falhava em
+cerca de 20% das execuções</strong> e gravava todo laudo com o mesmo usuário, o que
+apagava quem de fato tinha feito o quê. A retaguarda precisava acompanhar e
+refazer o que o robô deixava pela metade.</li>
+</ul>
+</section>
+<section class="bloco" id="a-solucao" data-secao>
+<h2>A solução</h2>
+<p>Em vez de esperar o fornecedor, fiz uma <strong>versão própria da liberação</strong>, já com as
+melhorias, gravando direto no banco do ERP.</p>
+<p><strong>Tela de liberação</strong></p>
+<ul>
+<li><strong>Fila por cliente:</strong> pedidos, coletas e notas bloqueados, cada um com motivo,
+desconto, condição de pagamento e comissão total à vista.</li>
+<li><strong>Alçadas:</strong> vendedor, supervisor, gerente e setor de preços.</li>
+<li><strong>Etapas comercial e financeira independentes:</strong> liberar uma não libera a outra.</li>
+<li><strong>Justificativa obrigatória</strong> em toda liberação.</li>
+<li><strong>Liberação em lote</strong>, por coleta completa ou por todos os pedidos de um cliente.
+Cada documento é avaliado pela própria situação, então um item que não cabe na
+regra não derruba o resto.</li>
+<li><strong>Aviso de "análise em andamento"</strong> quando outra pessoa já está olhando o mesmo
+documento.</li>
+<li><strong>Proteção contra liberação simultânea:</strong> a gravação confere se o bloqueio ainda
+é o mesmo que foi lido.</li>
+</ul>
+<p><strong>Aba de laudos de campanha</strong>, que substituiu o robô</p>
+<ul>
+<li>O laudo é <strong>criado direto no ERP</strong>, numa transação única.</li>
+<li><strong>"Confira antes de gerar":</strong> uma prévia mostra quantidade, valor, faixa e
+desconto. Qualquer mudança em algum campo invalida a prévia.</li>
+<li><strong>Régua de desconto como configuração, não como código:</strong> campanha nova não
+exige programar.</li>
+<li><strong>Acompanhamento</strong> de laudos usados em nota, ainda sem nota e cancelados.</li>
+</ul>
+</section>
+<section class="bloco bloco-tela" id="como-e-a-tela" data-secao>
+<h2>Como é a tela</h2>
+<a class="ampliar" href="telas/liberacao-de-precos.png"><img src="telas/liberacao-de-precos.png" alt="Liberação de preços: fila por cliente, motivo do bloqueio, alçadas, margem e justificativa" width="1440" height="930" loading="lazy" decoding="async"></a>
+<p><em>Tela recriada com dados fictícios: fila por cliente, motivo do bloqueio, desconto contra a alçada, margem e justificativa obrigatória.</em></p>
+</section>
+<section class="bloco bloco-resultado" id="resultado" data-secao>
+<h2>Resultado</h2>
+<ul>
+<li><strong>Robô de RPA desligado.</strong> Ele falhava em cerca de 20% das execuções.</li>
+<li><strong>Liberação de 30 s para menos de 1 s.</strong> A demora vinha de uma gravação de
+auditoria externa feita a cada operação, e foi resolvida na integração com o
+banco.</li>
+<li><strong>2 pessoas da retaguarda liberadas</strong> com a aba de laudos de campanha.</li>
+<li><strong>Cada laudo registra quem de fato o criou.</strong></li>
+<li><strong>Cerca de 970 casos de teste automatizados</strong>, além de uma versão simulada da
+tela para revisar a interface sem acesso ao ERP.</li>
+</ul>
+</section>
+<section class="bloco" id="tecnologias" data-secao>
+<h2>Tecnologias</h2>
+<ul>
+<li><strong>Python + FastAPI + Uvicorn</strong>, rodando como serviço do Windows.</li>
+<li><strong>Firebird</strong> (banco do ERP), em transações com controle de concorrência.</li>
+<li><strong>Configuração de campanhas em JSON</strong>, com histórico de alterações só de
+acréscimo.</li>
+<li><strong>HTML e JavaScript puros.</strong></li>
+<li><strong>Testes automatizados em Python.</strong></li>
+</ul>
+</section>
+<section class="bloco" id="meu-papel" data-secao>
+<h2>Meu papel</h2>
+<p>O ERP já tinha a liberação, mas precisávamos de melhorias, e o fornecedor ia
+demorar. <strong>Fiz sozinho uma versão própria, com as melhorias:</strong></p>
+<ul>
+<li><strong>Levantamento</strong> das regras de bloqueio e de alçada com o comercial, o
+financeiro e o setor de preços.</li>
+<li><strong>Desenho da solução</strong> e do substituto do robô de RPA.</li>
+<li><strong>Desenvolvimento</strong> e <strong>diagnóstico da lentidão</strong>.</li>
+<li><strong>Testes e implantação</strong> em produção.</li>
+</ul>
+</section>
+</article>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+<a class="ant" href="../02-propostas-comerciais/"><span>Anterior</span><strong>Propostas comerciais e aprovação de preços</strong></a>
+<a class="prox" href="../04-carteira-de-clientes/"><span>Próximo</span><strong>Carteira de clientes</strong></a>
+</nav>
+</main>
+<footer class="rodape">
+<div class="faixa rodape-linha">
+<p class="rodape-nome">Rafael Santiago</p>
+<nav aria-label="Rodapé">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<p><a href="https://github.com/rafael-santiago-ti">github.com/rafael-santiago-ti</a></p>
+<p><a href="#conteudo">Voltar ao topo</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portais de BI: Power BI migrado para Metabase e data warehouse próprio | Rafael Santiago</title>
+<meta name="description" content="As análises de pricing, vendas, crédito e custos ficavam no Power BI, com custo de licença por usuário. Os relatórios dependiam de arquivos .pbix mantidos por poucas pessoas, e algumas consultas ficavam &quot;congeladas&quot; no tempo, sem histórico da evolução da carteira.">
+<meta name="theme-color" content="#0b3531">
+<link rel="canonical" href="https://rafael-santiago-ti.github.io/05-portais-de-bi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Portais de BI: Power BI migrado para Metabase e data warehouse próprio">
+<meta property="og:description" content="As análises de pricing, vendas, crédito e custos ficavam no Power BI, com custo de licença por usuário. Os relatórios dependiam de arquivos .pbix mantidos por poucas pessoas, e algumas consultas ficavam &quot;congeladas&quot; no tempo, sem histórico da evolução da carteira.">
+<meta property="og:url" content="https://rafael-santiago-ti.github.io/05-portais-de-bi/">
+<meta property="og:image" content="https://rafael-santiago-ti.github.io/05-portais-de-bi/telas/portal-comercial.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="projeto">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="faixa topo-linha">
+<a class="marca" href="../">Rafael Santiago</a>
+<nav aria-label="Principal">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<a class="botao botao-contorno" href="https://github.com/rafael-santiago-ti">GitHub</a>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero hero-projeto">
+<div class="faixa hero-projeto-grade">
+<div>
+<a class="voltar" href="../#sistemas"><svg class="seta" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg> Todos os sistemas</a>
+<h1><span class="t-nome">Portais de BI:</span> <span class="t-resto">Power BI migrado para Metabase e data warehouse próprio</span></h1>
+<blockquote><p>Sistema interno de uma empresa de renovação de pneus. As telas abaixo foram
+recriadas para o portfólio, com dados fictícios: não são prints do sistema original.</p></blockquote>
+</div>
+<div class="capa" aria-hidden="true"><img src="telas/portal-comercial.png" alt="" width="1440" height="930" decoding="sync"></div>
+</div>
+</section>
+<div class="faixa projeto-grade">
+<nav class="indice" aria-label="Nesta página">
+<ul>
+<li><a href="#a-dor">A dor</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#como-e-a-tela">Como é a tela</a></li>
+<li><a href="#resultado">Resultado</a></li>
+<li><a href="#tecnologias">Tecnologias</a></li>
+<li><a href="#meu-papel">Meu papel</a></li>
+</ul>
+</nav>
+<article>
+<section class="bloco" id="a-dor" data-secao>
+<h2>A dor</h2>
+<p>As análises de pricing, vendas, crédito e custos ficavam no <strong>Power BI</strong>, com
+<strong>custo de licença por usuário</strong>. Os relatórios dependiam de arquivos <code>.pbix</code>
+mantidos por poucas pessoas, e algumas consultas ficavam "congeladas" no tempo,
+sem histórico da evolução da carteira.</p>
+</section>
+<section class="bloco" id="a-solucao" data-secao>
+<h2>A solução</h2>
+<p>Uma plataforma de BI própria, migrada <strong>com ajuda de IA</strong>:</p>
+<ul>
+<li><strong>Data warehouse em PostgreSQL</strong>, alimentado por um <strong>ETL em Python</strong> que lê o
+banco do ERP <strong>só para leitura</strong>. Os painéis nunca consultam o ERP.</li>
+<li><strong>Metabase</strong> para quem quer montar a própria pergunta.</li>
+<li><strong>Quatro painéis próprios por área</strong>, mais um simulador de precificação:
+<ul>
+<li><strong>Comercial:</strong> rankings por gerente, supervisor e vendedor, clientes por RFM,
+cross-sell, regiões, propostas e bloqueios.</li>
+<li><strong>Financeiro:</strong> contas a receber, faixas de atraso e lista de cobrança com
+mensagem pronta de WhatsApp e e-mail.</li>
+<li><strong>Pricing:</strong> faturamento, margem e previsão de fechamento do mês.</li>
+<li><strong>Custos:</strong> gasto por conta, fornecedor e filial contra o orçamento.</li>
+</ul></li>
+<li><strong>Migração com IA:</strong> os arquivos <code>.pbix</code> foram inventariados com IA. As medidas
+DAX e os passos de Power Query viraram views SQL, e cada relatório foi conferido
+lado a lado com o original.</li>
+<li><strong>Permissão por usuário no servidor:</strong> cada gerente vê só a própria equipe, e
+dados pessoais de clientes ficam fora da camada de consumo.</li>
+<li><strong>Atualização automática:</strong> vendas com no máximo 20 minutos de atraso e uma foto
+diária das contas a receber, para ver a evolução da carteira.</li>
+</ul>
+</section>
+<section class="bloco bloco-tela" id="como-e-a-tela" data-secao>
+<h2>Como é a tela</h2>
+<a class="ampliar" href="telas/portal-comercial.png"><img src="telas/portal-comercial.png" alt="Portal comercial: indicadores do mês, ranking por vendedor, faturamento contra a meta e clientes por RFM" width="1440" height="930" loading="lazy" decoding="async"></a>
+<p><em>Tela recriada com dados fictícios: o portal comercial de um gerente, com ranking, previsão de fechamento e oportunidades por RFM.</em></p>
+</section>
+<section class="bloco bloco-resultado" id="resultado" data-secao>
+<h2>Resultado</h2>
+<ul>
+<li><strong>Mais de 90% das licenças de Power BI cortadas.</strong></li>
+<li><strong>Licença da plataforma: R$ 0.</strong> PostgreSQL, Metabase, Docker e Python são
+livres para uso comercial.</li>
+<li><strong>Divergência zero</strong> contra o Power BI original em cada relatório migrado. Essa
+foi a regra de aceite.</li>
+<li><strong>Restauração do backup testada</strong> de verdade, com contagens e valores conferidos.</li>
+</ul>
+</section>
+<section class="bloco" id="tecnologias" data-secao>
+<h2>Tecnologias</h2>
+<ul>
+<li><strong>PostgreSQL 16</strong> (data warehouse) e <strong>Metabase</strong>, em <strong>Docker</strong>, numa VM
+<strong>Linux</strong>.</li>
+<li><strong>Python</strong> para o ETL e <strong>FastAPI + Uvicorn</strong> para os painéis próprios.</li>
+<li><strong>SQL</strong>: views de consumo, controle de acesso por linha e percentil acumulado
+no RFM.</li>
+<li><strong>cron</strong> para os agendamentos e <strong>pg_dump</strong> para os backups.</li>
+<li><strong>IA (assistente de código)</strong> na leitura dos <code>.pbix</code> e na tradução de DAX para
+SQL.</li>
+</ul>
+</section>
+<section class="bloco" id="meu-papel" data-secao>
+<h2>Meu papel</h2>
+<p>Fiz o projeto <strong>sozinho, da migração do Power BI com IA até os painéis de cada
+setor</strong>:</p>
+<ul>
+<li><strong>Arquitetura</strong> do data warehouse e do ETL.</li>
+<li><strong>Migração dos relatórios com IA</strong>, com a tradução de DAX para SQL.</li>
+<li><strong>Validação número a número</strong> contra o Power BI original.</li>
+<li><strong>Desenvolvimento</strong> dos painéis Comercial, Financeiro, Pricing e Custos.</li>
+<li><strong>Implantação.</strong></li>
+</ul>
+</section>
+</article>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+<a class="ant" href="../04-carteira-de-clientes/"><span>Anterior</span><strong>Carteira de clientes</strong></a>
+<a class="prox" href="../06-monitor-de-infraestrutura/"><span>Próximo</span><strong>Monitor da infraestrutura</strong></a>
+</nav>
+</main>
+<footer class="rodape">
+<div class="faixa rodape-linha">
+<p class="rodape-nome">Rafael Santiago</p>
+<nav aria-label="Rodapé">
+<a href="../#projeto-aberto">Projeto aberto</a>
+<a href="../#sistemas">Sistemas</a>
+<a href="../#outros-sistemas">Outros sistemas</a>
+<a href="../#tecnologias">Tecnologias</a>
+</nav>
+<p><a href="https://github.com/rafael-santiago-ti">github.com/rafael-santiago-ti</a></p>
+<p><a href="#conteudo">Voltar ao topo</a></p>
+</div>
+</footer>
+</body>
+</html>
