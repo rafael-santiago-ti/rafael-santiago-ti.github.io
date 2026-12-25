@@ -317,6 +317,10 @@ def inicio():
     corpo = f"""<section class="hero">
 <div class="faixa hero-grade">
 <div class="hero-texto">
+<div class="autor">
+<img src="assets/rafael-santiago.jpg" alt="Foto de {AUTOR}" width="480" height="480" fetchpriority="high">
+<p>{AUTOR}</p>
+</div>
 <h1>{titulo_partido(titulo)}</h1>
 {intro}
 <div class="acoes">
